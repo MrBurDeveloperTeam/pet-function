@@ -585,6 +585,27 @@
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
+@media (max-width: 640px) {
+  .snabbb-molar-experience .molar-cat-bubble,
+  .snabbb-molar-experience .molar-cat-meow-bubble {
+    --molar-cat-bubble-shift: clamp(
+      calc(12px - var(--molar-cat-anchor-x) + 50%),
+      0px,
+      calc(100vw - 12px - var(--molar-cat-anchor-x) - 50%)
+    );
+    left: var(--molar-cat-bubble-shift);
+  }
+
+  .snabbb-molar-experience .molar-cat-bubble > .molar-cat-bubble__tail,
+  .snabbb-molar-experience .molar-cat-meow-bubble > .molar-cat-bubble__tail {
+    left: clamp(
+      16px,
+      calc(50% - var(--molar-cat-bubble-shift)),
+      calc(100% - 16px)
+    );
+  }
+}
+
 /* ==========================================================================
    Molar AI presentation — ported verbatim from Content Studio's
    MolarAIFloat.jsx / MolarChat.jsx. Values (colors, spacing, radii,

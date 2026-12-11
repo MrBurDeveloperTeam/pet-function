@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, ChevronLeft, X } from 'lucide-react';
 import { CatSprite } from './internal/CatSprite';
@@ -346,11 +347,12 @@ export function SharedCatMascot({
     <div
       className={`molar-cat-wrapper ${isCatBedActive ? 'molar-cat-wrapper--bed-active' : ''}`}
       style={{
+        '--molar-cat-anchor-x': `${catPos.x}vw`,
         left: `${catPos.x}%`,
         top: `${catPos.y}%`,
         transform: 'translate(-50%, -100%)',
         transition: `left ${walkDuration}s linear, top ${walkDuration}s linear`,
-      }}
+      } as CSSProperties}
     >
       <div className="molar-cat-dialogue-layer">
       <AnimatePresence mode="wait">{bubbleContent}</AnimatePresence>
