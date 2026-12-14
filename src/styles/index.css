@@ -586,21 +586,28 @@
 }
 
 @media (max-width: 640px) {
+  .snabbb-molar-experience .molar-cat-dialogue-layer {
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - var(--molar-cat-anchor-x));
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
   .snabbb-molar-experience .molar-cat-bubble,
   .snabbb-molar-experience .molar-cat-meow-bubble {
-    --molar-cat-bubble-shift: clamp(
-      calc(12px - var(--molar-cat-anchor-x) + 50%),
-      0px,
-      calc(100vw - 12px - var(--molar-cat-anchor-x) - 50%)
-    );
-    left: var(--molar-cat-bubble-shift);
+    left: auto;
+    max-width: min(calc(100vw - 24px), 340px);
   }
 
   .snabbb-molar-experience .molar-cat-bubble > .molar-cat-bubble__tail,
   .snabbb-molar-experience .molar-cat-meow-bubble > .molar-cat-bubble__tail {
     left: clamp(
       16px,
-      calc(50% - var(--molar-cat-bubble-shift)),
+      calc(50% + var(--molar-cat-anchor-x) - 50vw),
       calc(100% - 16px)
     );
   }
