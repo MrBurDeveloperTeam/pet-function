@@ -74,8 +74,8 @@ test('cat bed is keyboard-visible and respects reduced motion', () => {
 
 test('mobile cat dialogue stays inside the viewport while its tail follows the cat', () => {
   assert.match(mascot, /'--molar-cat-anchor-x': `\$\{catPos\.x\}vw`/);
-  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?--molar-cat-bubble-shift: clamp/);
-  assert.match(css, /calc\(12px - var\(--molar-cat-anchor-x\) \+ 50%\)/);
-  assert.match(css, /calc\(100vw - 12px - var\(--molar-cat-anchor-x\) - 50%\)/);
-  assert.match(css, /calc\(50% - var\(--molar-cat-bubble-shift\)\)/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.molar-cat-dialogue-layer\s*\{[\s\S]*?position: absolute/);
+  assert.match(css, /left: calc\(50% - var\(--molar-cat-anchor-x\)\)/);
+  assert.match(css, /max-width: min\(calc\(100vw - 24px\), 340px\)/);
+  assert.match(css, /calc\(50% \+ var\(--molar-cat-anchor-x\) - 50vw\)/);
 });
