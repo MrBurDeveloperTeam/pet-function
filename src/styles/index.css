@@ -586,6 +586,11 @@
 }
 
 @media (max-width: 640px) {
+  .snabbb-molar-experience .molar-cat-wrapper > div[data-cat="true"] {
+    transform: scale(0.82);
+    transform-origin: 50% 100%;
+  }
+
   .snabbb-molar-experience .molar-cat-dialogue-layer {
     position: absolute;
     bottom: 100%;
